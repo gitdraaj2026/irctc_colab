@@ -1,0 +1,55 @@
+============================== 
+IRCTC CHATBOT SAMPLE DATASET
+---------- INTENTS ----------
+
+[train_search] Find trains from Delhi to Mumbai tomorrow Any trains from Chennai to Bangalore tonight? Show me trains from Kolkata to Patna on Sunday
+
+[ticket_booking] Book 2 tickets from Delhi to Jaipur I want to reserve a sleeper class ticket Book Tatkal ticket for tomorrow
+
+[pnr_status] Check PNR status 1234567890 Is my ticket confirmed? PNR 9876543210 status
+
+[train_running_status] Where is Train 12345 now? Is Rajdhani Express late? Live status of train 12002
+
+[seat_availability] Seats available from Delhi to Lucknow tomorrow? Availability in 3AC for Friday Check sleeper class availability
+
+[cancel_ticket] Cancel my ticket Cancel PNR 1234567890 What is cancellation refund?
+
+[food_order] Order food in train Food options for train 12345 Can I get veg meals?
+
+---------- ENTITIES ----------
+
+source_city: Delhi, Mumbai, Chennai, Kolkata destination_city: Jaipur, Bangalore, Patna, Lucknow date: today, tomorrow, 2026-04-05 train_number: 12345, 12002, 12951 pnr_number: 1234567890, 9876543210 class: SL, 3AC, 2AC, CC quota: General, Tatkal, Premium Tatkal passenger_count: 1, 2, 3
+
+---------- TRAINING DATA (NLU) ----------
+
+Intent: train_search Text: Find trains from Delhi to Mumbai tomorrow Entities: source_city: Delhi destination_city: Mumbai date: tomorrow
+
+Intent: pnr_status Text: Check PNR status 1234567890 Entities: pnr_number: 1234567890
+
+Intent: seat_availability Text: Check 3AC availability from Chennai to Bangalore tomorrow Entities: source_city: Chennai destination_city: Bangalore class: 3AC date: tomorrow
+
+---------- SAMPLE RESPONSES ----------
+
+[train_search_response] Train Number: 12951 Train Name: Mumbai Rajdhani Express Departure: 16:55 Arrival: 08:35 Duration: 15h 40m
+
+[pnr_response] PNR: 1234567890 Status: Confirmed Coach: B2 Seat: 45 Chart Status: Prepared
+
+[seat_availability_response] Train Number: 12002 Class: 3AC Availability: AVAILABLE 23
+
+---------- CONVERSATION FLOW ----------
+
+User: Book 2 tickets from Delhi to Jaipur tomorrow Bot: Please select class (SL / 3AC / 2AC)
+
+User: 3AC Bot: Available trains:
+
+12951 – 16:00
+12015 – 06:30 Bot: Which one would you like?
+---------- BULK MOCK DATA ----------
+
+Intent: train_status Text: Where is train 12345 Entity: train_number=12345
+
+Intent: cancel_ticket Text: Cancel my PNR 9876543210 Entity: pnr_number=9876543210
+
+Intent: food_order Text: Order veg food in train 12951 Entities: train_number=12951 food_type=veg
+
+============================== END OF FILE
