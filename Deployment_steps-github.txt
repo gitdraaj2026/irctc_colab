@@ -1,0 +1,24 @@
+login into the GitHub and move to the original folder path
+-------------------------------------------------
+git init
+git status
+git add readme.md
+git add irctc_document.txt
+git add irctc_chatbot.py 
+git status
+git commit -m "1st version"
+  	git config --global user.email "you@example.com"
+  	git config --global user.name "Your Name"
+git branch -M main
+git remote add origin https://github.com/gitdraaj2026/irctc_colab.git   
+git push -u origin main
+---------------------------------------------------------------------------------------------
+
+The push was successful! The issue was that your local main branch had no commits yet, so there was nothing to push. Here's what I did to fix it:
+
+Configured Git identity: Set your name and email globally for commits.
+Committed the staged files: Created an initial commit with the files irctc_chatbot.py, irctc_document.txt, and readme.md.
+Pushed to GitHub: The git push -u origin main command now worked, and your code is uploaded to the repository.
+Your repository now has the initial commit on the main branch, and it's set up to track the remote origin/main. If you make more changes, you can commit and push them normally. Note that the Model_List.py file and the executable files are still untracked—if you want to include them in future commits, you'll need to git add them first.
+
+PS C:\Users\Dayanandh\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\Scripts> git status
